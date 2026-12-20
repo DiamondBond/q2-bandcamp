@@ -10,7 +10,11 @@ import (
 // Keep purchased music outside the app folder. Uninstalling the app leaves
 // these files in the user's collection, visible to the ordinary music scan.
 func (a *app) musicDir() string {
-	return filepath.Join(filepath.Dir(a.dir), "Bandcamp")
+	card := filepath.Dir(a.dir)
+	if filepath.Base(card) == "apps" && filepath.Base(filepath.Dir(card)) == ".q2" {
+		card = filepath.Dir(filepath.Dir(card))
+	}
+	return filepath.Join(card, "Bandcamp")
 }
 
 func (a *app) onCard(r *reply, folder string) error {

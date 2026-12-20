@@ -10,6 +10,13 @@ python3 -I - <<'PY'
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
+# The Q2 kernel expects EF_MIPS_NAN2008, even for soft-float Go binaries.
+binary = Path("dist/.bandcamp/q2-bandcamp")
+data = bytearray(binary.read_bytes())
+if data[:6] != b"\x7fELF\x01\x01" or data[18:20] != b"\x08\x00":
+    raise SystemExit("expected a little-endian MIPS32 binary")
+data[37] |= 4
+binary.write_bytes(data)
 files = "q2-bandcamp q2app run icon.png icon-40.png pane.png LICENSE NOTICES"
 with ZipFile("dist/bandcamp.zip", "w") as z:
     for name in files.split():

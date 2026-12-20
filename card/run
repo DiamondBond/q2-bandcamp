@@ -2,15 +2,16 @@
 # Q2 Pod waits for this script. Let the copy run in the background.
 pid=/tmp/q2-bandcamp
 if [ -s "$pid" ] && kill -0 "$(cat "$pid")" 2>/dev/null; then exit 0; fi
-src=$(dirname "$0")/q2-bandcamp
+dir=${Q2_APP_DIR:-$(cd "$(dirname "$0")" && pwd)}
+[ -n "$dir" ] || exit 1
 (
     trap 'rm -f "$pid.bin" "$pid.browse.sock" "$pid.state" "$pid"' EXIT
     child=
     trap 'if [ -n "$child" ]; then kill "$child" 2>/dev/null; wait "$child"; fi; exit 0' TERM INT
     echo 900 > /proc/self/oom_score_adj
-    cp "$src" "$pid.bin" && chmod 755 "$pid.bin" && cd /tmp || exit 1
+    cp "$dir/q2-bandcamp" "$pid.bin" && chmod 755 "$pid.bin" && cd /tmp || exit 1
     export SSL_CERT_FILE=/etc/scrobble-ca.pem GOMAXPROCS=2 GOMEMLIMIT=24MiB
-    "$pid.bin" &
+    "$pid.bin" -dir "$dir" &
     child=$!
     wait "$child"
 ) </dev/null >/dev/null 2>&1 &

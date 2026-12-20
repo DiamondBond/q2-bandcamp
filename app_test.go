@@ -333,3 +333,12 @@ func TestPurchases(t *testing.T) {
 		}
 	}
 }
+
+func TestMovedMusicDir(t *testing.T) {
+	a := fixture(t, nil)
+	want := a.musicDir()
+	a.dir = filepath.Join(filepath.Dir(a.dir), ".q2", "apps", "bandcamp")
+	if got := a.musicDir(); got != want {
+		t.Fatalf("music moved from %s to %s", want, got)
+	}
+}
