@@ -39,7 +39,7 @@ Open **On card** on the Bandcamp menu and pick a song. Q2 Pod plays its folder i
 
 ## Files and network
 
-- `.bandcamp/library.json` contains bookmarks, listening history and recent searches. Back it up before uninstalling. App Store removal deletes the hidden app folder. Music under `Bandcamp/` stays on the card.
+- Back up `.q2/apps/bandcamp/library.json` before uninstalling to keep your bookmarks, listening history and recent searches. If Q2 Pod hasn’t moved the app yet, look in `.bandcamp/` for `library.json`. App Store removal deletes the hidden app folder. Music under `Bandcamp/` stays on the card.
 - Search terms and requests for music, artwork and shows go to Bandcamp and its media hosts over HTTPS. The app uses public endpoints which can change. If a page fails, check Wi-Fi and the date on the Q2, then press Retry.
 - The firmware handles Now Playing, volume and the audio output. A relay on `127.0.0.1:18473` serves only the selected queue, handles range requests and refreshes expired preview links. Its queue metadata and artwork live in RAM.
 
